@@ -12,7 +12,12 @@
 # thereafter regardless of how HEAD moved.
 
 cd $OMAKUB_PATH
-git pull
+if ! git pull; then
+  cd - >/dev/null
+  echo "Omakub update stopped: git pull failed, so no migrations ran."
+  read -rp "Press Enter to return to the menu "
+  return 1
+fi
 
 applied="${XDG_STATE_HOME:-$HOME/.local/state}/omakub/applied-migrations"
 mkdir -p "$(dirname "$applied")"
